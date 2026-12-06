@@ -47,6 +47,30 @@
     footer{text-align:center;color:#aaa1b2;font-size:12px;margin-top:30px}footer span{color:#ef719c}
     .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#302744;color:white;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
     @keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    .theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#ffffffc9;color:var(--ink);padding:10px 14px;border-radius:99px;font-size:12px;font-weight:800;transition:background .2s,border-color .2s,transform .2s}
+    .theme-toggle:hover{transform:translateY(-1px);border-color:#bba9f4}
+    body[data-theme="dark"]{--ink:#f3efff;--muted:#aaa2bd;--paper:#171421;--line:#393348;--shadow:0 18px 55px #00000045;background:radial-gradient(ellipse at 12% 8%,#38253f 0,transparent 32%),radial-gradient(ellipse at 90% 12%,#25234b 0,transparent 32%),#171421;color:var(--ink)}
+    body[data-theme="dark"] .top-note{background:#262235;border-color:#393348;color:#c4bdd5}
+    body[data-theme="dark"] .eyebrow{background:#29243a;border-color:#413653;color:#c0aaff}
+    body[data-theme="dark"] .panel{background:#211e2edc;border-color:#393348}
+    body[data-theme="dark"] .wheel-panel:before{background:#302843}
+    body[data-theme="dark"] .pointer{border-top-color:#f0eaff}
+    body[data-theme="dark"] .wheel-center{background:#292438;border-color:#292438;color:#f5edff}
+    body[data-theme="dark"] .add-row input{background:#292536;border-color:#413b50;color:#f3efff}
+    body[data-theme="dark"] .add-row input::placeholder{color:#938aa7}
+    body[data-theme="dark"] .option{background:#2a2638;border-color:#40394e}
+    body[data-theme="dark"] .remove{color:#a69bb8}
+    body[data-theme="dark"] .remove:hover{background:#49303f;color:#ff91ad}
+    body[data-theme="dark"] .empty{border-color:#494157;color:#a69bb8}
+    body[data-theme="dark"] .text-btn{background:#2b2739;border-color:#423b50;color:#c2b9d2}
+    body[data-theme="dark"] .text-btn:hover{border-color:#8e76d2;color:#d0bdff}
+    body[data-theme="dark"] .count{background:#39304e;color:#d0bdff}
+    body[data-theme="dark"] .result-icon{background:#493b2b}
+    body[data-theme="dark"] .result-label{color:#a99eb8}
+    body[data-theme="dark"] .result-text.placeholder{color:#a69bb8}
+    body[data-theme="dark"] footer{color:#91889f}
+    body[data-theme="dark"] .theme-toggle{background:#2b2739;border-color:#423b50;color:#f3efff}
+    body[data-theme="dark"] .wheel-panel:before{opacity:.8}
     @media(max-width:820px){.workspace{grid-template-columns:1fr}.wheel-panel{min-height:unset;padding:24px 16px 22px}.wheel-wrap{width:min(100%,390px)}.side{display:grid;grid-template-columns:1fr}.options-panel{order:0}.result-panel{order:1}}
     @media(max-width:520px){.shell{padding:19px 14px 35px}header{margin-bottom:34px}.top-note{font-size:11px;padding:8px 10px}.brand{font-size:20px}.hero{margin-bottom:25px}h1{letter-spacing:-1.8px}.hero p{font-size:14px}.panel{border-radius:21px}.options-panel{padding:19px}.wheel-panel{padding:20px 12px}.spin-btn{padding:15px 38px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -56,7 +80,7 @@
   <main class="shell">
     <header>
       <div class="brand"><div class="brand-mark">✳</div> spin the wheel</div>
-      <div class="top-note">A little fun with every decision ✨</div>
+      <div style="display:flex;align-items:center;gap:10px"><div class="top-note">A little fun with every decision ✨</div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">🌙</span><span id="theme-label">Dark mode</span></button></div>
     </header>
     <section class="hero">
       <div class="eyebrow">✦ Your choice, but make it exciting</div>
@@ -101,6 +125,10 @@
       const colors = ["#8b6cf0","#ff7198","#ffad62","#ffd96a","#55cbbd","#5c9df5","#c18bea","#ff8a73","#7bcf8a","#f28bc1"];
       const defaults = ["Pizza night","Movie time","Go for a walk","Play a game","Read a book","Surprise me"];
       let options = [...defaults], rotation = 0, spinning = false, toastTimer;
+      const themeToggle=document.getElementById("theme-toggle"),themeIcon=document.getElementById("theme-icon"),themeLabel=document.getElementById("theme-label");
+      function setTheme(theme){document.body.dataset.theme=theme;const dark=theme==="dark";themeIcon.textContent=dark?"☀️":"🌙";themeLabel.textContent=dark?"Light mode":"Dark mode";themeToggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");themeToggle.setAttribute("aria-pressed",String(dark));document.querySelector('meta[name="theme-color"]').content=dark?"#171421":"#fff8f1";try{localStorage.setItem("spin-wheel-theme",theme)}catch(e){}}
+      let savedTheme="light";try{savedTheme=localStorage.getItem("spin-wheel-theme")||"light"}catch(e){}setTheme(savedTheme);
+      themeToggle.addEventListener("click",()=>setTheme(document.body.dataset.theme==="dark"?"light":"dark"));
       const canvas = document.getElementById("wheel"), ctx = canvas.getContext("2d");
       const list = document.getElementById("options-list"), count = document.getElementById("count");
       const spinBtn = document.getElementById("spin"), result = document.getElementById("result");
