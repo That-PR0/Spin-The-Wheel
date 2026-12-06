@@ -12,6 +12,7 @@
 - **Custom options** — add and remove your own choices
 - **Colorful spinning wheel** — smooth animation with a satisfying finish
 - **Random results** — let the wheel make the choice
+- **Dark mode** — switch between light and dark themes, with your preference remembered
 - **Shuffle & reset** — mix up your options or start fresh
 - **Spin celebration** — confetti and subtle sound effects
 - **Responsive design** — works on desktop, tablet, and mobile
