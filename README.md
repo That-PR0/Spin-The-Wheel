@@ -28,16 +28,6 @@
 
 That's it — no dependencies or build tools needed.
 
-## 🌍 Deploy with GitHub Pages
-
-1. Open this repository on GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and the `/ (root)` folder, then save.
-5. Your site will be published at:
-
-   **https://That-PR0.github.io/Spin-The-Wheel/**
-
 ## 🧩 Built with
 
 - HTML
