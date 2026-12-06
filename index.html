@@ -149,7 +149,7 @@
         const start=rotation, extra=TAU*(5+Math.random()*4)+Math.random()*TAU, duration=4800, began=performance.now();
         let lastTick=0;
         function frame(now){const t=Math.min(1,(now-began)/duration),ease=1-Math.pow(1-t,4);rotation=start+extra*ease;
-          const tick=Math.floor((rotation%(TAU))/(TAU/options.length));if(tick!==lastTick){tick=lastTick;tickSound();}lastTick=Math.floor(rotation/(TAU/options.length));
+          const tick=Math.floor(rotation/(TAU/options.length));if(tick!==lastTick){tickSound();}lastTick=tick;
           draw();if(t<1){requestAnimationFrame(frame)}else{
             rotation=((rotation%TAU)+TAU)%TAU;
             const slice=TAU/options.length;
