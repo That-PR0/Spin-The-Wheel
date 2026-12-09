@@ -22,7 +22,7 @@
 
 1. Clone this repository:
    ```bash
-   git clone https://codeberg.org/That_PR0/Spin-The-Wheel.git
+   git clone https://github.com/That-PR0/Spin-The-Wheel.git
    ```
 2. Open the project folder.
 3. Open `index.html` in your browser.
