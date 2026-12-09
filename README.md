@@ -1,6 +1,6 @@
 # 🎡 Spin The Wheel
 
-> **A little fun with every decision.**  
+> **A little fun with every decision.**
 > A colorful, customizable wheel spinner for picking what to do, choosing between options, and making everyday decisions more fun.
 
 <p align="center">
